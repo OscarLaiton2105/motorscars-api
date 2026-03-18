@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>MotorsCars - Mercado Premium de Autos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: { "primary": "#1152d4", "background-light": "#f6f6f8", "background-dark": "#101622" },
+          fontFamily: { "display": ["Inter"] },
+          borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+<!--Header-->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-3xl">directions_car</span>
+      <h1 class="text-xl font-bold tracking-tight">MotorsCars</h1>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="index.html" class="text-primary">Autos</a>
+      <a href="brands.html" class="hover:text-primary transition-colors">Marcas</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="car-form.html" class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-xl font-semibold text-sm transition-colors">
+        <span class="material-symbols-outlined text-sm">add_circle</span>
+        Vender Auto
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6">
+  <!-- Filtro por Marca -->
+  <section class="mb-8">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-bold">Buscar por Marca</h2>
+      <button id="clearFilter" class="text-primary text-sm font-medium hover:underline hidden">Limpiar Filtro</button>
+    </div>
+    <div id="brandList" class="flex gap-4 overflow-x-auto pb-4 no-scrollbar">
+    </div>
+  </section>
+
+  <!-- Listado de Autos -->
+  <section>
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xl font-bold" id="sectionTitle">Todos los Autos</h2>
+    </div>
+    <div id="carGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Autos cargados por JS -->
+    </div>
+    <div id="emptyState" class="hidden text-center py-20">
+      <span class="material-symbols-outlined text-6xl text-slate-300 dark:text-slate-700">directions_car</span>
+      <p class="mt-4 text-slate-500">No se encontraron autos.</p>
+    </div>
+    <div id="loadingState" class="text-center py-20">
+      <p class="text-slate-500">Cargando autos...</p>
+    </div>
+  </section>
+</main>
+
+<!-- Navegación Móvil Responsive -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-100 dark:bg-background-dark/95 border-t border-slate-200 dark:border-slate-800 backdrop-blur-lg z-50">
+  <div class="flex items-center justify-around h-16">
+    <a class="flex flex-col items-center gap-1 text-primary" href="index.html">
+      <span class="material-symbols-outlined">home</span>
+      <span class="text-[10px] font-medium">Inicio</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-slate-400" href="brands.html">
+      <span class="material-symbols-outlined">category</span>
+      <span class="text-[10px] font-medium">Marcas</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 -mt-8" href="car-form.html">
+      <div class="bg-primary text-white p-3 rounded-full shadow-lg shadow-primary/40 border-4 border-background-light dark:border-background-dark">
+        <span class="material-symbols-outlined">add</span>
+      </div>
+      <span class="text-[10px] font-medium mt-1 text-slate-400">Vender</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-slate-400" href="index.html">
+      <span class="material-symbols-outlined">search</span>
+      <span class="text-[10px] font-medium">Buscar</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+      <span class="material-symbols-outlined">person</span>
+      <span class="text-[10px] font-medium">Perfil</span>
+    </a>
+  </div>
+</nav>
+
+<footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/50 py-12 pb-24 md:pb-12">
+  <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+    &copy; 2026 MotorsCars. Todos los derechos reservados.
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+<script>
+  let activeBrandId = null;
+
+  async function loadBrands() {
+    try {
+      const brands = await getBrands();
+      const container = document.getElementById("brandList");
+      container.innerHTML = brands.map(b => `
+        <div class="flex-shrink-0 group cursor-pointer" onclick="filterByBrand(${b.id}, '${b.name.replace(/'/g, "\\'")}')">
+          <div class="w-20 h-20 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-2 group-hover:border-primary transition-colors brand-card" data-brand-id="${b.id}">
+            <span class="text-xs font-semibold">${b.name}</span>
+          </div>
+        </div>
+      `).join("");
+    } catch (e) {
+      console.error("Error al cargar marcas:", e);
+    }
+  }
+
+  async function loadCars(brandId = null) {
+    const grid = document.getElementById("carGrid");
+    const empty = document.getElementById("emptyState");
+    const loading = document.getElementById("loadingState");
+    loading.classList.remove("hidden");
+    grid.innerHTML = "";
+    empty.classList.add("hidden");
+
+    try {
+      const cars = brandId ? await getCarsByBrand(brandId) : await getCars();
+      loading.classList.add("hidden");
+
+      if (cars.length === 0) {
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      grid.innerHTML = cars.map(car => `
+        <div class="group bg-slate-100 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:shadow-xl transition-shadow">
+          <a href="car-detail.html?id=${car.id}" class="block">
+            <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+              ${car.image_url
+                ? `<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${car.image_url}" alt="${car.model}" />`
+                : `<span class="material-symbols-outlined text-5xl text-slate-400">directions_car</span>`
+              }
+            </div>
+          </a>
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-1">
+              <a href="car-detail.html?id=${car.id}" class="font-bold text-lg truncate hover:text-primary">${car.brand ? car.brand.name : ''} ${car.model}</a>
+              <span class="text-primary font-bold text-lg">${formatPrice(car.price)}</span>
+            </div>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-3">${car.fuel_type} &middot; ${car.transmission}</p>
+            <div class="grid grid-cols-3 gap-2 py-3 border-t border-slate-200 dark:border-slate-700">
+              <div class="flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-slate-400 text-lg">calendar_today</span>
+                <span class="text-[11px] font-medium">${car.year}</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-slate-400 text-lg">speed</span>
+                <span class="text-[11px] font-medium">${formatMileage(car.mileage)}</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <button onclick="event.preventDefault(); handleDelete(${car.id})" class="text-slate-400 hover:text-red-500 transition-colors" title="Eliminar">
+                  <span class="material-symbols-outlined text-lg">delete</span>
+                </button>
+                <span class="text-[11px] font-medium text-slate-400">Eliminar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    } catch (e) {
+      loading.classList.add("hidden");
+      empty.classList.remove("hidden");
+      console.error("Error al cargar autos:", e);
+    }
+  }
+
+  function filterByBrand(brandId, brandName) {
+    activeBrandId = brandId;
+    document.getElementById("sectionTitle").textContent = `Autos ${brandName}`;
+    document.getElementById("clearFilter").classList.remove("hidden");
+    document.querySelectorAll(".brand-card").forEach(el => {
+      el.classList.toggle("border-primary", parseInt(el.dataset.brandId) === brandId);
+      el.classList.toggle("ring-2", parseInt(el.dataset.brandId) === brandId);
+      el.classList.toggle("ring-primary", parseInt(el.dataset.brandId) === brandId);
+    });
+    loadCars(brandId);
+  }
+
+  document.getElementById("clearFilter").addEventListener("click", () => {
+    activeBrandId = null;
+    document.getElementById("sectionTitle").textContent = "Todos los Autos";
+    document.getElementById("clearFilter").classList.add("hidden");
+    document.querySelectorAll(".brand-card").forEach(el => {
+      el.classList.remove("border-primary", "ring-2", "ring-primary");
+    });
+    loadCars();
+  });
+
+  async function handleDelete(carId) {
+    if (!confirm("¿Estás seguro de que deseas eliminar este auto?")) return;
+    try {
+      await deleteCar(carId);
+      showToast("Auto eliminado exitosamente");
+      loadCars(activeBrandId);
+    } catch (e) {
+      showToast(e.message, "error");
+    }
+  }
+
+  // Inicializar
+  loadBrands();
+  loadCars();
+</script>
+</body>
+</html>

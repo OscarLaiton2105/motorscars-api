@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Vender tu Auto - MotorsCars</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: { "primary": "#1152d4", "background-light": "#f6f6f8", "background-dark": "#101622" },
+          fontFamily: { "display": ["Inter"] },
+          borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+
+<!-- Encabezado -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+  <a href="index.html" class="flex size-12 items-center justify-center">
+    <span class="material-symbols-outlined">arrow_back</span>
+  </a>
+  <h2 id="pageTitle" class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Vender tu Auto</h2>
+  <div class="size-12"></div>
+</div>
+
+<div class="max-w-2xl mx-auto w-full px-4 py-6">
+  <div class="pb-6">
+    <h1 id="formHeading" class="text-3xl font-bold leading-tight tracking-tight">Datos del Vehículo</h1>
+    <p class="text-slate-600 dark:text-slate-400 mt-2">Completa la información para publicar tu vehículo.</p>
+  </div>
+
+  <form id="carForm" class="space-y-6">
+    <!-- Marca y Modelo -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="flex flex-col">
+        <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Marca *</label>
+        <select id="brandSelect" required class="form-select w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12">
+          <option value="">Seleccionar marca...</option>
+        </select>
+      </div>
+      <div class="flex flex-col">
+        <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Modelo *</label>
+        <input id="modelInput" required class="form-input w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12" placeholder="Ej. Camry" type="text" />
+      </div>
+    </div>
+
+    <!-- Año y Kilometraje -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="flex flex-col">
+        <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Año *</label>
+        <input id="yearInput" required class="form-input w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12" placeholder="Ej. 2023" type="number" min="1900" max="2030" />
+      </div>
+      <div class="flex flex-col">
+        <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Kilometraje (km)</label>
+        <input id="mileageInput" class="form-input w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12" placeholder="Ej. 25000" type="number" min="0" />
+      </div>
+    </div>
+
+    <!-- Precio -->
+    <div class="flex flex-col">
+      <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Precio ($) *</label>
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+        <input id="priceInput" required class="form-input w-full pl-8 rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12" placeholder="0" type="number" min="0" step="0.01" />
+      </div>
+    </div>
+
+    <!-- Combustible y Transmisión -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="flex flex-col">
+        <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Tipo de Combustible</label>
+        <select id="fuelSelect" class="form-select w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12">
+          <option>Gasolina</option>
+          <option>Eléctrico</option>
+          <option>Híbrido</option>
+          <option>Diésel</option>
+        </select>
+      </div>
+      <div class="flex flex-col">
+        <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Transmisión</label>
+        <select id="transmissionSelect" class="form-select w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12">
+          <option>Automático</option>
+          <option>Manual</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Fotos -->
+    <div class="flex flex-col">
+      <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Fotos del Vehículo</label>
+      <div id="imagePreviewContainer" class="hidden mb-3">
+        <div class="relative inline-block">
+          <img id="imagePreview" class="w-full max-h-48 object-cover rounded-xl border border-slate-200 dark:border-slate-700" alt="Vista previa" />
+          <button type="button" onclick="removeImage()" class="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white p-1 rounded-full shadow-lg transition-colors">
+            <span class="material-symbols-outlined text-sm">close</span>
+          </button>
+        </div>
+      </div>
+      <div id="uploadArea" class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer group">
+        <input id="imageFileInput" type="file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+            <span class="material-symbols-outlined text-primary text-2xl">add_a_photo</span>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-700 dark:text-slate-300">Subir Fotos</p>
+            <p class="text-xs text-slate-500 mt-1">Haz clic o arrastra una imagen aquí</p>
+            <p class="text-xs text-slate-400 mt-1">JPG, PNG o WebP</p>
+          </div>
+        </div>
+      </div>
+      <input id="imageInput" type="hidden" />
+      <div class="mt-3 flex items-center gap-2">
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+        <span class="text-xs text-slate-400">o pega una URL</span>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+      </div>
+      <input id="imageUrlInput" class="form-input w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary h-12 mt-3" placeholder="https://ejemplo.com/foto.jpg" type="url" />
+    </div>
+
+    <!-- Descripción -->
+    <div class="flex flex-col">
+      <label class="text-slate-700 dark:text-slate-300 text-sm font-medium pb-2">Descripción</label>
+      <textarea id="descriptionInput" class="form-textarea w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary p-4" placeholder="Cuéntale a los compradores sobre tu auto..." rows="4"></textarea>
+    </div>
+
+    <!-- Botones -->
+    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+      <a href="index.html" class="flex-1 px-6 py-4 rounded-xl border border-slate-300 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-center">
+        Cancelar
+      </a>
+      <button type="submit" class="flex-1 px-6 py-4 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold shadow-lg shadow-primary/20 transition-all">
+        <span id="submitText">Publicar Auto</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<script src="/static/app.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const editId = params.get("id");
+  const isEdit = !!editId;
+
+  // --- Manejo de subida de imagen ---
+  const fileInput = document.getElementById("imageFileInput");
+  const imageUrlInput = document.getElementById("imageUrlInput");
+  const imageHidden = document.getElementById("imageInput");
+  const previewContainer = document.getElementById("imagePreviewContainer");
+  const previewImg = document.getElementById("imagePreview");
+  const uploadArea = document.getElementById("uploadArea");
+
+  function showPreview(src) {
+    previewImg.src = src;
+    previewContainer.classList.remove("hidden");
+    uploadArea.classList.add("hidden");
+    imageHidden.value = src;
+  }
+
+  function removeImage() {
+    previewImg.src = "";
+    previewContainer.classList.add("hidden");
+    uploadArea.classList.remove("hidden");
+    imageHidden.value = "";
+    imageUrlInput.value = "";
+    fileInput.value = "";
+  }
+
+  // Al seleccionar archivo, convertir a base64 como vista previa
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      showPreview(ev.target.result);
+      imageUrlInput.value = "";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Al pegar URL manualmente
+  imageUrlInput.addEventListener("input", (e) => {
+    const url = e.target.value.trim();
+    if (url) {
+      showPreview(url);
+      fileInput.value = "";
+    }
+  });
+
+  // Drag & drop
+  const dropArea = uploadArea;
+  dropArea.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropArea.classList.add("border-primary", "bg-primary/10");
+  });
+  dropArea.addEventListener("dragleave", () => {
+    dropArea.classList.remove("border-primary", "bg-primary/10");
+  });
+  dropArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropArea.classList.remove("border-primary", "bg-primary/10");
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = (ev) => showPreview(ev.target.result);
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // --- Inicialización ---
+  async function init() {
+    const brands = await getBrands();
+    const select = document.getElementById("brandSelect");
+    brands.forEach(b => {
+      const opt = document.createElement("option");
+      opt.value = b.id;
+      opt.textContent = b.name;
+      select.appendChild(opt);
+    });
+
+    if (isEdit) {
+      document.getElementById("pageTitle").textContent = "Editar Auto";
+      document.getElementById("formHeading").textContent = "Editar Vehículo";
+      document.getElementById("submitText").textContent = "Guardar Cambios";
+      try {
+        const car = await getCar(editId);
+        document.getElementById("brandSelect").value = car.brand_id;
+        document.getElementById("modelInput").value = car.model;
+        document.getElementById("yearInput").value = car.year;
+        document.getElementById("mileageInput").value = car.mileage;
+        document.getElementById("priceInput").value = car.price;
+        document.getElementById("fuelSelect").value = car.fuel_type;
+        document.getElementById("transmissionSelect").value = car.transmission;
+        document.getElementById("descriptionInput").value = car.description || "";
+        if (car.image_url) {
+          imageUrlInput.value = car.image_url;
+          showPreview(car.image_url);
+        }
+      } catch (e) {
+        showToast("No se pudieron cargar los datos del auto", "error");
+      }
+    }
+  }
+
+  document.getElementById("carForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Usar la URL del campo oculto (puede ser base64 o URL)
+    const imageValue = imageHidden.value.trim() || imageUrlInput.value.trim() || null;
+
+    const data = {
+      brand_id: parseInt(document.getElementById("brandSelect").value),
+      model: document.getElementById("modelInput").value.trim(),
+      year: parseInt(document.getElementById("yearInput").value),
+      mileage: parseInt(document.getElementById("mileageInput").value) || 0,
+      price: parseFloat(document.getElementById("priceInput").value),
+      fuel_type: document.getElementById("fuelSelect").value,
+      transmission: document.getElementById("transmissionSelect").value,
+      image_url: imageValue,
+      description: document.getElementById("descriptionInput").value.trim() || null,
+    };
+
+    try {
+      if (isEdit) {
+        await updateCar(editId, data);
+        showToast("Auto actualizado exitosamente");
+      } else {
+        await createCar(data);
+        showToast("Auto publicado exitosamente");
+      }
+      setTimeout(() => window.location.href = "index.html", 1000);
+    } catch (e) {
+      showToast(e.message, "error");
+    }
+  });
+
+  init();
+</script>
+</body>
+</html>
